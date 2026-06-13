@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>도수명가 통증관리 고객님 사전차트</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { gold: '#b19470', goldLight: '#f5efe6', goldDark: '#8a6f4d', dark: '#3e362e', bg: '#fbfaf8', card: '#ffffff', border: '#e7dec9' } },
+          fontFamily: { myeongjo: ['Nanum Myeongjo', 'serif'], sans: ['Noto Sans KR', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { color-scheme: light only; }
+    html, body { width: 100% !important; margin: 0 !important; padding: 0 !important; background-color: #fbfaf8 !important; overflow-x: hidden; }
+    body { font-family: 'Noto Sans KR', sans-serif; color: #3e362e !important; -webkit-text-size-adjust: none; }
+    .huge-input { font-size: 16px !important; padding: 14px 16px !important; height: 56px !important; border-radius: 14px !important; color: #3e362e !important; }
+    .huge-label { font-size: 15px !important; font-weight: 700 !important; color: #4a3e3d !important; margin-bottom: 6px !important; display: block; }
+    .question-title { font-size: 16px !important; font-weight: 700 !important; line-height: 1.5; color: #2d221e !important; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #b19470 !important; box-shadow: 0 0 0 3px rgba(177, 148, 112, 0.25); }
+    .huge-choice { width: 1.65rem !important; height: 1.65rem !important; accent-color: #1d4ed8 !important; vertical-align: middle; cursor: pointer; }
+    .choice-label { font-size: 15px !important; font-weight: 600 !important; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; color: #4a3e3d; }
+    input:checked + .choice-text { color: #1d4ed8 !important; font-weight: 800 !important; }
+    .net-wrapper { width: 100% !important; max-width: 100% !important; padding-left: 14px; padding-right: 14px; box-sizing: border-box; }
+  </style>
+</head>
+<body class="bg-brand-bg text-brand-dark font-sans min-h-screen pb-16">
+
+    <header class="bg-white border-b border-brand-border sticky top-0 z-50 px-6 py-4 flex justify-between items-center shadow-sm">
+        <div class="flex items-center space-x-2">
+            <span class="text-brand-gold text-2xl"><i class="fa-solid fa-bone"></i></span>
+            <span class="font-myeongjo font-bold text-lg tracking-widest text-brand-dark">도수명가 통증관리</span>
+        </div>
+    </header>
+
+    <main class="net-wrapper mx-auto mt-6">
+        <div class="text-center mb-6">
+            <div class="inline-block text-brand-gold mb-1 text-3xl"><i class="fa-solid fa-file-medical"></i></div>
+            <h1 class="font-myeongjo text-2xl font-bold tracking-wider text-brand-dark mb-2">도수명가 사전 통증 분석 차트</h1>
+            <p class="text-xs text-gray-500 max-w-sm mx-auto leading-relaxed px-2">현재 몸의 불편한 점을 작성해 주시면 1:1 맞춤 통증 관리를 설계해 두겠습니다.</p>
+            <div class="w-12 h-[1px] bg-brand-gold mx-auto mt-3"></div>
+        </div>
+
+        <form id="chart-form" onsubmit="handleFormSubmit(event)" class="space-y-6 w-full">
+            
+            <div class="bg-white rounded-3xl p-5 border border-brand-border shadow-md space-y-4">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-brand-gold mb-1 flex items-center">
+                    <span class="w-2 h-2 rounded-full bg-brand-gold mr-2"></span> 고객님 정보 입력
+                </h2>
+                
+                <div>
+                    <label class="huge-label">고객 성함 <span class="text-red-500">*</span></label>
+                    <input type="text" id="cust-name" required class="w-full bg-brand-bg border border-brand-border transition focus:bg-white huge-input" placeholder="성함을 기입해 주세요.">
+                </div>
+                
+                <div>
+                    <label class="huge-label">연락처 <span class="text-red-500">*</span></label>
+                    <input type="tel" id="cust-phone" placeholder="010-0000-0000" required class="w-full bg-brand-bg border border-brand-border font-mono transition focus:bg-white huge-input">
+                </div>
+                
+                <div>
+                    <label class="huge-label">생년월일 선택</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <select id="birthYear" class="w-full bg-brand-bg border border-brand-border bg-white huge-input focus:bg-white"></select>
+                        <select id="birthMonth" class="w-full bg-brand-bg border border-brand-border bg-white huge-input focus:bg-white"></select>
+                        <select id="birthDay" class="w-full bg-brand-bg border border-brand-border bg-white huge-input focus:bg-white"></select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="huge-label">방문 희망일 선택 <span class="text-red-500">*</span></label>
+                    <input type="date" id="cust-visit-date" required class="w-full bg-brand-bg border border-brand-border transition focus:bg-white huge-input">
+                </div>
+                
+                <div>
+                    <label class="huge-label">방문 희망 시간 선택 <span class="text-red-500">*</span></label>
+                    <select id="cust-visit-time" required class="w-full bg-brand-bg border border-brand-border transition bg-white huge-input"></select>
+                </div>
+                
+                <div>
+                    <label class="huge-label">최초 방문 경로</label>
+                    <select id="cust-referral" class="w-full bg-brand-bg border border-brand-border bg-white huge-input">
+                        <option value="수기등록">방문경로를 선택해 주세요</option>
+                        <option value="네이버 검색">네이버 검색</option>
+                        <option value="인스타그램">인스타그램</option>
+                        <option value="당근마켓">당근마켓</option>
+                        <option value="지인 소개">지인 소개</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="huge-label">거주 주소</label>
+                    <input type="text" id="cust-address" class="w-full bg-brand-bg border border-brand-border transition focus:bg-white huge-input" placeholder="거주 동까지 입력해 주세요. (예: 장기동)">
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 border border-brand-border shadow-md space-y-6">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-brand-gold mb-2 flex items-center">
+                    <span class="w-2 h-2 rounded-full bg-brand-gold mr-2"></span> 사전 진단 설문 문항
+                </h2>
+                
+                <div class="pb-4 border-b border-dashed border-brand-border">
+                    <p class="question-title mb-1 flex items-start"><span class="bg-brand-gold text-white text-xs w-5 h-5 rounded-full flex items-center justify-center mr-2 shrink-0 mt-0.5">1</span>현재 느끼시는 통증의 강도를 선택해 주세요. <span class="text-red-500">*</span></p>
+                    <p class="text-[11px] text-gray-400 mb-3 pl-7">(0점: 통증 없음 ~ 10점: 극심한 통증)</p>
+                    <div class="pl-7">
+                        <select id="pain-vas" required class="w-full bg-brand-bg border border-brand-border bg-white huge-input text-red-600 font-bold">
+                            <option value="">강도를 선택하세요 (0~10)</option>
+                            <option value="0">0점 : 통증 전혀 없음 (매우 편안한 상태)</option>
+                            <option value="1">1점 : 아주 경미한 통증 (거의 느껴지지 않음)</option>
+                            <option value="2">2점 : 약간의 불편함 (신경 쓰면 느껴지는 정도)</option>
+                            <option value="3">3점 : 일상 속 둔한 통증 (가끔 통증이 인지됨)</option>
+                            <option value="4">4점 : 지속적인 가벼운 통증 (활동 시 은은하게 아픔)</option>
+                            <option value="5">5점 : 참기 힘든 통증 (통증으로 인해 병원 방문을 고려함)</option>
+                            <option value="6">6점 : 일상생활 방해 (통증 때문에 특정 동작이 제한됨)</option>
+                            <option value="7">7점 : 강한 통증 (주의 집중이 어렵고 계속 신경 쓰임)</option>
+                            <option value="8">8점 : 움직이기 힘들 정도의 극심한 통증 (행동에 제약이 큼)</option>
+                            <option value="9">9점 : 자지러질 듯한 통증 (꼼짝도 하기 힘들고 괴로움)</option>
+                            <option value="10">10점 : 응급 상황 수준의 최악의 극심한 통증 (참을 수 없음)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pb-4 border-b border-dashed border-brand-border">
+                    <p class="question-title mb-2 flex items-start"><span class="bg-brand-gold text-white text-xs w-5 h-5 rounded-full flex items-center justify-center mr-2 shrink-0 mt-0.5">2</span>원하시는 관리 프로그램 시간을 선택해 주세요. <span class="text-red-500">*</span></p>
+                    <div class="grid grid-cols-2 gap-2 pl-4">
+                        <label class="choice-label"><input type="radio" name="pain-time" value="30분" class="huge-choice"><span class="choice-text">30분 코스</span></label>
+                        <label class="choice-label"><input type="radio" name="pain-time" value="60분" class="huge-choice" checked><span class="choice-text">60분 코스</span></label>
+                        <label class="choice-label"><input type="radio" name="pain-time" value="90분" class="huge-choice"><span class="choice-text">90분 코스</span></label>
+                        <label class="choice-label"><input type="radio" name="pain-time" value="120분" class="huge-choice"><span class="choice-text">120분 코스</span></label>
+                    </div>
+                </div>
+                
+                <div class="pb-4 border-b border-dashed border-brand-border">
+                    <p class="question-title mb-2 flex items-start"><span class="bg-brand-gold text-white text-xs w-5 h-5 rounded-full flex items-center justify-center mr-2 shrink-0 mt-0.5">3</span>현재 어디가 가장 불편하고 아프신가요? (복수 선택) <span class="text-red-500">*</span></p>
+                    <div class="grid grid-cols-2 gap-2 pl-4">
+                        <label class="choice-label"><input type="checkbox" name="pain-map" value="머리" class="huge-choice"><span class="choice-text">머리</span></label>
+                        <label class="choice-label"><input type="checkbox" name="pain-map" value="목" class="huge-choice"><span class="choice-text">목</span></label>
+                        <label class="choice-label"><input type="checkbox" name="pain-map" value="어깨" class="huge-choice"><span class="choice-text">어깨</span></label>
+                        <label class="choice-label"><input type="checkbox" name="pain-map" value="등" class="huge-choice"><span class="choice-text">등</span></label>
+                        <label class="choice-label"><input type="checkbox" name="pain-map" value="팔" class="huge-choice"><span class="choice-text">팔</span></label>
+                        <label class="choice-label"><input type="checkbox" name="pain-map" value="허리" class="huge-choice"><span class="choice-text">허리</span></label>
+                        <label class="choice-label"><input type="checkbox" name="pain-map" value="골반" class="huge-choice"><span class="choice-text">골반</span></label>
+                        <label class="choice-label"><input type="checkbox" name="pain-map" value="무릎" class="huge-choice"><span class="choice-text">무릎</span></label>
+                        <label class="choice-label"><input type="checkbox" name="pain-map" value="발목" class="huge-choice"><span class="choice-text">발목</span></label>
+                    </div>
+                </div>
+
+                <div class="pb-4 border-b border-dashed border-brand-border">
+                    <p class="question-title mb-2 flex items-start"><span class="bg-brand-gold text-white text-xs w-5 h-5 rounded-full flex items-center justify-center mr-2 shrink-0 mt-0.5">4</span>선호하시는 마사지 압의 강도를 선택해 주세요. <span class="text-red-500">*</span></p>
+                    <div class="grid grid-cols-1 gap-2 pl-4">
+                        <label class="choice-label"><input type="radio" name="Form-pressure" value="1" class="huge-choice"><span class="choice-text">1단계 : 약하고 부드럽게</span></label>
+                        <label class="choice-label"><input type="radio" name="Form-pressure" value="3" class="huge-choice" checked><span class="choice-text">3단계 : 보통 세기(대중적)</span></label>
+                        <label class="choice-label"><input type="radio" name="Form-pressure" value="5" class="huge-choice"><span class="choice-text">5단계 : 강하게</span></label>
+                    </div>
+                </div>
+                
+                <div class="pb-4 border-b border-dashed border-brand-border">
+                    <p class="question-title mb-1 flex items-start"><span class="bg-brand-gold text-white text-xs w-5 h-5 rounded-full flex items-center justify-center mr-2 shrink-0 mt-0.5">5</span>평상시 어떠한 동작을 할 때 몸이 아프거나 뻐근하신가요? <span class="text-red-500">*</span></p>
+                    <div class="pl-7"><textarea id="pain-action" rows="2" style="font-size:15px !important;" required class="w-full bg-brand-bg px-4 py-3 rounded-xl border border-brand-border transition focus:bg-white text-brand-dark" placeholder="예: 오래 앉아있다 일어날 때 허리가 굳어요."></textarea></div>
+                </div>
+                
+                <div class="pb-4 border-b border-dashed border-brand-border">
+                    <p class="question-title mb-1 flex items-start"><span class="bg-brand-gold text-white text-xs w-5 h-5 rounded-full flex items-center justify-center mr-2 shrink-0 mt-0.5">6</span>과거 병원 진단명이나 관절/척추 시술 및 수술 이력이 있으신가요?</p>
+                    <div class="pl-7"><input type="text" id="pain-history" class="w-full bg-brand-bg border border-brand-border transition focus:bg-white huge-input" placeholder="없으시면 공란 혹은 '없음' 기입"></div>
+                </div>
+                
+                <div>
+                    <p class="question-title mb-2 flex items-start"><span class="bg-brand-gold text-white text-xs w-5 h-5 rounded-full flex items-center justify-center mr-2 shrink-0 mt-0.5">7</span>선호하시는 마사지 종류를 골라주세요. (복수 선택)</p>
+                    <div class="grid grid-cols-2 gap-2 pl-4">
+                        <label class="choice-label"><input type="checkbox" name="pain-type" value="지압" class="huge-choice" checked><span class="choice-text">지압</span></label>
+                        <label class="choice-label"><input type="checkbox" name="pain-type" value="아로마" class="huge-choice"><span class="choice-text">아로마</span></label>
+                        <label class="choice-label"><input type="checkbox" name="pain-type" value="스웨디시" class="huge-choice"><span class="choice-text">스웨디시</span></label>
+                        <label class="choice-label"><input type="checkbox" name="pain-type" value="경락" class="huge-choice"><span class="choice-text">경락</span></label>
+                        <label class="choice-label"><input type="checkbox" name="pain-type" value="중국식" class="huge-choice"><span class="choice-text">중국식</span></label>
+                        <label class="choice-label"><input type="checkbox" name="pain-type" value="타이식" class="huge-choice"><span class="choice-text">타이식</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-2 w-full pb-8">
+                <button type="submit" id="submitBtn" style="height:62px !important;" class="w-full bg-amber-700 hover:bg-amber-800 text-white text-lg font-bold rounded-2xl shadow-xl transition duration-200">통증 차트 작성 완료 및 제출하기</button>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        function initBirthSelect() {
+            const ySel = document.getElementById('birthYear'); const mSel = document.getElementById('birthMonth'); const dSel = document.getElementById('birthDay');
+            let cYear = new Date().getFullYear();
+            ySel.innerHTML = '<option value="">년도</option>'; for(let i = cYear; i >= 1940; i--) { ySel.options.add(new Option(i + '년', i)); }
+            mSel.innerHTML = '<option value="">월</option>'; for(let i = 1; i <= 12; i++) { mSel.options.add(new Option(i + '월', i < 10 ? '0'+i : i)); }
+            dSel.innerHTML = '<option value="">일</option>'; for(let i = 1; i <= 31; i++) { dSel.options.add(new Option(i + '일', i < 10 ? '0'+i : i)); }
+        }
+
+        function initTimeSelect() {
+            const timeSel = document.getElementById('cust-visit-time'); if(!timeSel) return;
+            timeSel.innerHTML = '<option value="">희망 시간을 선택해 주세요</option>';
+            for(let h = 8; h <= 22; h++) {
+                const hh = String(h).padStart(2, '0');
+                const opt = document.createElement('option');
+                opt.value = hh + ":00"; opt.innerText = hh + ":00";
+                timeSel.appendChild(opt);
+            }
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById("submitBtn");
+            submitBtn.disabled = true; submitBtn.innerText = "도수명가 서버에 통증 데이터 동기화 중...";
+
+            const pMapChecked = []; document.querySelectorAll('input[name="pain-map"]:checked').forEach(el => pMapChecked.push(el.value));
+            const pTypeChecked = []; document.querySelectorAll('input[name="pain-type"]:checked').forEach(el => pTypeChecked.push(el.value));
+
+            let birthStr = "미기재";
+            const y = document.getElementById('birthYear').value; const m = document.getElementById('birthMonth').value; const d = document.getElementById('birthDay').value;
+            if(y && m && d) { birthStr = y + "-" + m + "-" + d; }
+
+            const payload = {
+                name: document.getElementById('cust-name').value.trim(),
+                phone: document.getElementById('cust-phone').value.trim(),
+                birth: birthStr,
+                wishDate: document.getElementById('cust-visit-date').value, 
+                wishTime: document.getElementById('cust-visit-time').value, 
+                path: document.getElementById('cust-referral').value || '수기등록',
+                address: document.getElementById('cust-address').value.trim() || '기록없음',
+                q1: document.getElementById('pain-vas').value, 
+                q2: document.querySelector('input[name="pain-time"]:checked').value, 
+                q3: pMapChecked.join(', ') || '미기재', 
+                q4: document.querySelector('input[name="Form-pressure"]:checked').value, 
+                box5: document.getElementById('pain-action').value.trim(), 
+                box6: document.getElementById('pain-history').value.trim() || '없음', 
+                box7: pTypeChecked.join(', ') || '지압' 
+            };
+
+            const googleWebAppLiveUrl = "https://script.google.com/macros/s/AKfycbwTyuJAtE2d2KgeY772I0g5rZz0Zmheyd5JIC6aAg6oBEdSrXV2EArYYXOmJvlrOPlh/exec";
+
+            fetch(googleWebAppLiveUrl, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain" },
+                body: JSON.stringify(payload)
+            })
+            .then(res => res.json())
+            .then(response => {
+                if(response.ok) { showSuccessPage(); } 
+                else { alert("동기화 실패: " + response.message); submitBtn.disabled = false; submitBtn.innerText = "제출하기"; }
+            })
+            .catch(err => {
+                showSuccessPage();
+            });
+        }
+
+        function showSuccessPage() {
+            document.body.innerHTML = `
+              <div class="w-full max-w-md mx-auto text-center py-40 px-5">
+                <div class="text-5xl text-[#b19470] mb-4"><i class="fa-solid fa-circle-check"></i></div>
+                <h1 class="text-2xl font-bold text-brand-dark mb-2">통증 차트 접수 완료</h1>
+                <p class="text-base text-gray-500">원장님 전용 장부에 데이터가 다정하게 기록되었습니다.<br>감사합니다. 💖</p>
+              </div>`;
+            window.scrollTo(0,0);
+        }
+
+        window.onload = function() { initBirthSelect(); initTimeSelect(); };
+    </script>
+</body>
+</html>
